@@ -5854,8 +5854,10 @@ async function executeAttack(attackIndex, extraChoice = null) {
               if (bi >= 0) {
                 const oldA = attackerPlayer.active;
                 const newA = attackerPlayer.bench.splice(bi, 1)[0];
+                clearActiveStatuses(oldA);
                 oldA.deadBallLocked = false;
                 oldA.extraRetreatCost = 0;
+                newA.enteredActiveTurn = state.turnCount;
                 attackerPlayer.active = newA;
                 attackerPlayer.bench.push(oldA);
                 addLog(`🍢 「${oldA.card.name}」をベンチの「${newA.card.name}」と入れ替えた！`);
@@ -6951,7 +6953,7 @@ async function runCpuTurn() {
       if (Math.random() < 0.5) {
         const oldH = human.active;
         const newH = human.bench.shift();
-        if (oldH) { oldH.deadBallLocked = false; human.bench.push(oldH); }
+        if (oldH) { clearActiveStatuses(oldH); oldH.deadBallLocked = false; oldH.extraRetreatCost = 0; human.bench.push(oldH); }
         human.active = newH;
         addLog(`💻 強制ハッキング（オモテ）！${cpu.name}が「${newH.card.name}」をバトル場に呼び出した！`);
         triggerSwitchInAbility(newH, cpu);
@@ -7483,7 +7485,7 @@ function openCardDetailModal(card, opts = {}) {
             if (bi >= 0 && opp.bench[bi]) {
               const oldOpp = opp.active;
               const newOpp = opp.bench.splice(bi, 1)[0];
-              if (oldOpp) { oldOpp.deadBallLocked = false; opp.bench.push(oldOpp); }
+              if (oldOpp) { clearActiveStatuses(oldOpp); oldOpp.deadBallLocked = false; oldOpp.extraRetreatCost = 0; opp.bench.push(oldOpp); }
               opp.active = newOpp;
               addLog(`⚾ 申告敬遠！相手の「${newOpp.card.name}」をバトル場に呼び出した！`);
               triggerSwitchInAbility(newOpp, p);
@@ -7548,7 +7550,7 @@ function openCardDetailModal(card, opts = {}) {
               if (bi >= 0 && opp.bench[bi]) {
                 const oldOpp = opp.active;
                 const newOpp = opp.bench.splice(bi, 1)[0];
-                if (oldOpp) { oldOpp.deadBallLocked = false; opp.bench.push(oldOpp); }
+                if (oldOpp) { clearActiveStatuses(oldOpp); oldOpp.deadBallLocked = false; oldOpp.extraRetreatCost = 0; opp.bench.push(oldOpp); }
                 opp.active = newOpp;
                 addLog(`💻 強制ハッキング（オモテ）！相手の「${newOpp.card.name}」をバトル場に呼び出した！`);
                 triggerSwitchInAbility(newOpp, p);
